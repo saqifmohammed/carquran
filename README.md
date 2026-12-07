@@ -1,6 +1,6 @@
 # CarQuran local website
 
-Single-screen product showcase with the supplied quiet night car image and an interactive Qur'an player. The player is fitted to the dashboard display on desktop and becomes a standalone interface on phones.
+Single-screen product showcase with the supplied quiet night car image and an interactive Qur'an player. The player is fitted to the dashboard display on desktop; phones show the same landscape player layout scaled to fit.
 
 ## Run locally
 

@@ -25,7 +25,7 @@ function fitPlayer() {
   const stage = mobile ? screenStage : carStage;
   if (playerUi.parentElement !== stage) stage.appendChild(playerUi);
   if (mobile) {
-    playerUi.style.transform = '';
+    playerUi.style.transform = `scale(${stage.clientWidth / 1024}, ${stage.clientHeight / 600})`;
     return;
   }
   if (!carPhoto.naturalWidth) return;
