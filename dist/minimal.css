@@ -31,7 +31,7 @@ body{font-family:Jakarta,system-ui,sans-serif}
 @media(max-width:680px){
   html,body{overflow:auto}
   .experience{min-height:680px}
-  .scene-photo{object-position:center}
+  .scene-photo{object-position:center;filter:brightness(1.15) saturate(1.08)}
   .dashboard-stage{display:none}
   .site-message{top:84px;width:calc(100% - 28px)}
   .site-message h1{font-size:clamp(23px,6vw,29px);line-height:1.14}
@@ -43,10 +43,11 @@ body{font-family:Jakarta,system-ui,sans-serif}
   .store-badge img{width:17px;height:17px}
   .store-badge small{font-size:6px}
   .store-badge strong{font-size:9px;letter-spacing:-.05em}
-  .mobile-player-wrap{position:absolute;z-index:3;inset:180px 12px 88px;display:flex;align-items:center;justify-content:center}
-  .mobile-player-stage{position:relative;width:min(100%,480px);height:auto;aspect-ratio:1024/600;overflow:hidden;border:0;border-radius:7px;background:#191919}
+  .mobile-player-wrap{position:absolute;z-index:3;inset:auto;display:block}
+  .mobile-player-stage{position:relative;width:100%;height:100%;overflow:hidden;border:0;border-radius:3px;background:#050505}
   .mobile-player-stage .player-ui{position:absolute;top:0;left:0;width:1024px;height:600px;display:flex;flex-direction:row;transform-origin:top left!important;border:0;border-radius:0}
+  .mobile-player-stage .player-ui[data-display=dark]{--bg:#111;--rail:#151515;--panel-a:#1f1f1f;--panel-b:#191919;--selected:#302e2b;--muted:#aaa49b;--track:#55514c;--line:#393631}
   .minimal-footer{bottom:10px;width:calc(100% - 24px);min-height:58px;flex-wrap:wrap;justify-content:space-between;gap:5px 14px;padding:9px 11px;font-size:10px}
   .footer-legal{gap:10px}.footer-credit{order:3;width:100%;text-align:center}.footer-social{gap:8px}.footer-social img{width:15px;height:15px}
 }
-@media(max-width:370px){.experience{min-height:760px}.header-wordmark{width:105px}.store-badge{width:72px}.store-badge strong{font-size:8px}.mobile-player-wrap{inset:205px 7px 84px}.minimal-footer{width:calc(100% - 14px)}}
+@media(max-width:370px){.experience{min-height:760px}.header-wordmark{width:105px}.store-badge{width:72px}.store-badge strong{font-size:8px}.minimal-footer{width:calc(100% - 14px)}}

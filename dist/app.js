@@ -3,6 +3,8 @@ const playerUi = $('playerUi');
 const carStage = $('carStage');
 const screenStage = $('screenStage');
 const carPhoto = $('carPhoto');
+const mobileScreen = $('screenView');
+const siteMessage = document.querySelector('.site-message');
 const audio = $('audio');
 
 let surahs = [];
@@ -24,15 +26,33 @@ function fitPlayer() {
   const mobile = matchMedia('(max-width: 680px)').matches;
   const stage = mobile ? screenStage : carStage;
   if (playerUi.parentElement !== stage) stage.appendChild(playerUi);
-  if (mobile) {
-    playerUi.style.transform = `scale(${stage.clientWidth / 1024}, ${stage.clientHeight / 600})`;
-    return;
-  }
   if (!carPhoto.naturalWidth) return;
   const scene = document.querySelector('.experience');
   const scale = Math.max(scene.clientWidth / carPhoto.naturalWidth, scene.clientHeight / carPhoto.naturalHeight);
   const left = (scene.clientWidth - carPhoto.naturalWidth * scale) / 2;
   const top = (scene.clientHeight - carPhoto.naturalHeight * scale) / 2;
+  if (mobile) {
+    // Inset from the supplied screen edge so its physical bezel remains visible.
+    const display = { x: 140, y: 737, width: 668, height: 390 };
+    const screenLeft = left + display.x * scale;
+    const screenTop = top + display.y * scale;
+    const screenWidth = display.width * scale;
+    Object.assign(mobileScreen.style, {
+      left: `${screenLeft}px`,
+      top: `${screenTop}px`,
+      width: `${screenWidth}px`,
+      height: `${display.height * scale}px`
+    });
+    Object.assign(siteMessage.style, {
+      left: `${screenLeft}px`,
+      top: `${screenTop - 85}px`,
+      width: `${screenWidth}px`,
+      transform: 'none'
+    });
+    playerUi.style.transform = `scale(${stage.clientWidth / 1024}, ${stage.clientHeight / 600})`;
+    return;
+  }
+  siteMessage.removeAttribute('style');
   const display = { x: 483, y: 385, width: 696, height: 408 };
   Object.assign(carStage.style, {
     left: `${left + display.x * scale}px`,
