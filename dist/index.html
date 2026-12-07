@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#191919" />
+    <meta name="description" content="CarQuran, a Qur’an audio player for car infotainment systems." />
+    <title>CarQuran</title>
+    <link rel="icon" href="carquran-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="minimal.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="experience" aria-label="CarQuran interactive player">
+      <img id="carPhoto" class="scene-photo" src="car-cabin-quiet.png" alt="Quiet night drive seen from a car interior" />
+      <div id="carStage" class="dashboard-stage"></div>
+      <div id="screenView" class="mobile-player-wrap"><div id="screenStage" class="mobile-player-stage"></div></div>
+      <header class="floating-header">
+        <img class="header-wordmark" src="carquran-wordmark.png" alt="CarQuran" />
+        <div class="store-badges" aria-label="App stores, coming soon">
+          <div class="store-badge" aria-disabled="true" title="Coming soon on Google Play"><img src="icons/google-play-logo.svg" alt="" /><span><small>GET IT ON</small><strong>Google Play</strong></span></div>
+          <div class="store-badge" aria-disabled="true" title="Coming soon on the App Store"><img src="icons/apple-logo.svg" alt="" /><span><small>Download on the</small><strong>App Store</strong></span></div>
+        </div>
+      </header>
+      <footer class="minimal-footer">
+        <div class="footer-legal"><span>Privacy Policy</span><span>Terms &amp; Conditions</span></div>
+        <span class="footer-credit">Built by Abu Ahmed</span>
+        <div class="footer-social" aria-label="Social links coming soon"><span title="Instagram link coming soon"><img src="icons/instagram-logo.svg" alt="Instagram" /></span><span title="YouTube link coming soon"><img src="icons/youtube-logo.svg" alt="YouTube" /></span></div>
+      </footer>
+    </main>
+    <div id="playerUi" class="player-ui" data-display="dark">
+      <aside class="player-sidebar" aria-label="Player navigation">
+        <div class="player-brand" role="img" aria-label="CarQuran"><img src="carquran-wordmark.png" alt="" /></div>
+        <nav class="player-nav" aria-label="Sections">
+          <button type="button" class="nav-link is-current" data-page="now" aria-current="page"><img src="icons/waveform.svg" alt="" />Now playing</button>
+          <button type="button" class="nav-link" data-page="surahs"><img src="icons/book-open.svg" alt="" />Surahs</button>
+          <button type="button" class="nav-link" data-page="reciters"><img src="icons/microphone.svg" alt="" />Reciters</button>
+          <button type="button" class="nav-link" data-page="downloads"><img src="icons/download-simple.svg" alt="" />Downloads</button>
+          <button type="button" class="nav-link" data-page="settings"><img src="icons/gear-six.svg" alt="" />Settings</button>
+        </nav>
+      </aside>
+
+      <div class="player-panel">
+        <div class="panel-top">
+          <span id="pageLabel">Now playing</span>
+          <time id="panelClock" aria-label="Current time">9:41</time>
+        </div>
+
+        <section id="page-now" class="player-page now-page" aria-label="Now playing">
+          <div class="track-heading">
+            <div id="titleAr" class="track-ar" lang="ar" dir="rtl">سورة الكهف</div>
+            <h1 id="titleEn" class="track-en">Al-Kahf</h1>
+            <p id="trackReciter" class="track-reciter">Muhammad Al-Luhaidan</p>
+          </div>
+
+          <div class="playback-area">
+            <input id="progress" class="progress" type="range" min="0" max="100" value="0" aria-label="Playback position" />
+            <div class="time-row"><span id="currentTime">0:00</span><span id="duration">--:--</span></div>
+
+            <div class="transport" role="group" aria-label="Playback controls">
+              <button id="speedButton" class="speed-button" type="button" aria-label="Playback speed, 1 times">1×</button>
+              <button id="previousButton" class="transport-button" type="button" aria-label="Previous surah">
+                <img src="icons/skip-back-fill.svg" alt="" />
+              </button>
+              <button id="playButton" class="play-button" type="button" aria-label="Play">
+                <img id="playIcon" src="icons/play-fill.svg" alt="" />
+                <img id="pauseIcon" src="icons/pause-fill.svg" alt="" hidden />
+              </button>
+              <button id="nextButton" class="transport-button" type="button" aria-label="Next surah">
+                <img src="icons/skip-forward-fill.svg" alt="" />
+              </button>
+              <button id="repeatButton" class="transport-button repeat-button" type="button" aria-label="Repeat all, off" aria-pressed="false">
+                <img src="icons/repeat.svg" alt="" />
+              </button>
+            </div>
+            <p id="playStatus" class="play-status" role="status" aria-live="polite">Ready to play</p>
+          </div>
+        </section>
+
+        <section id="page-surahs" class="player-page content-page" aria-label="Surahs" hidden>
+          <div class="page-heading"><div><p class="kicker">Browse the Qur'an</p><h1>Surahs</h1><p>114 chapters · <span id="surahsReciter">Muhammad Al-Luhaidan</span></p></div><span class="count-pill">114</span></div>
+          <label class="search-box"><span class="sr-only">Search surahs</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><input id="surahSearch" type="search" placeholder="Search by name or number" autocomplete="off" /></label>
+          <div id="surahList" class="surah-list" role="list"></div>
+        </section>
+
+        <section id="page-reciters" class="player-page content-page" aria-label="Reciters" hidden>
+          <div class="page-heading"><div><p class="kicker">Choose a voice</p><h1>Reciters</h1><p>11 reciters · 114 surahs each</p></div></div>
+          <div id="reciterGrid" class="reciter-grid"></div>
+        </section>
+
+        <section id="page-downloads" class="player-page content-page" aria-label="Downloads" hidden>
+          <div class="page-heading"><div><p class="kicker">Offline listening</p><h1>Downloads</h1><p>Manage audio stored on this device.</p></div></div>
+          <div class="empty-state"><div class="empty-symbol" aria-hidden="true">↓</div><h2>No downloads yet</h2><p>Offline downloads are planned for the Android app. This preview streams recitations.</p><button class="outline-action" type="button" data-go="surahs">Explore surahs</button></div>
+        </section>
+
+        <section id="page-settings" class="player-page content-page" aria-label="Settings" hidden>
+          <div class="page-heading"><div><p class="kicker">Your listening space</p><h1>Settings</h1><p>Choose a color that suits your car.</p></div></div>
+          <div class="appearance-settings">
+            <div><p class="settings-label">DISPLAY MODE</p><div class="display-picker" role="group" aria-label="Display mode"><button type="button" data-display-choice="dark">Dark</button><button type="button" data-display-choice="light">Light</button><button type="button" data-display-choice="system">System</button></div></div>
+            <div><p class="settings-label">ACCENT COLOR</p><div id="accentPicker" class="accent-picker" role="group" aria-label="Accent color"></div></div>
+            <div class="appearance-preview" aria-label="Color preview"><span>LIVE PREVIEW</span><strong>سورة الكهف</strong><span class="preview-progress"><i></i></span></div>
+            <button id="resetAppearance" class="reset-appearance" type="button">Reset appearance</button>
+          </div>
+          <div class="settings-list">
+            <button id="speedSetting" class="setting-row" type="button"><span><strong>Playback speed</strong><small>Choose a comfortable pace</small></span><span id="speedValue" class="setting-value">1×</span></button>
+            <button id="repeatSetting" class="setting-row" type="button"><span><strong>Repeat all surahs</strong><small>Start again after An-Nas</small></span><span id="repeatValue" class="setting-value">Off</span></button>
+          </div>
+          <p class="settings-note">ABOUT · Built by Abu Ahmed</p>
+        </section>
+      </div>
+    </div>
+
+    <audio id="audio" preload="none"></audio>
+  </body>
+</html>
