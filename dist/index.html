@@ -13,7 +13,10 @@
   </head>
   <body>
     <main class="experience" aria-label="CarQuran interactive player">
-      <img id="carPhoto" class="scene-photo" src="car-cabin-quiet.png" alt="Quiet night drive seen from a car interior" />
+      <picture class="scene-picture">
+        <source media="(max-width: 680px)" srcset="car-cabin-mobile.png" />
+        <img id="carPhoto" class="scene-photo" src="car-cabin-quiet.png" alt="Quiet night drive seen from a car interior" />
+      </picture>
       <div id="carStage" class="dashboard-stage"></div>
       <div id="screenView" class="mobile-player-wrap"><div id="screenStage" class="mobile-player-stage"></div></div>
       <div class="site-message">
