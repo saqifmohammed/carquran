@@ -137,8 +137,8 @@ button.reciter-card:hover{background:var(--selected)}
 .mode-switch{background:#292929;border-color:#424242}
 .mode-button.is-active{background:#444;color:#f5f1ea}
 .screen-view{background:radial-gradient(circle at 50% 45%,#353535,#242424 55%,#191919)}
-.player-ui{--bg:#191919;--rail:#222;--panel-a:#292929;--panel-b:#252525;--selected:#383838;--gold:#c49a62;--cream:#f5f1ea;--muted:#b8b5b0;--track:#62615e;--line:#454545;--on-accent:#191919;background:var(--bg);color:var(--cream);border-color:var(--line);font-family:Jakarta,system-ui,sans-serif}
-.player-ui[data-display=light]{--bg:#f7f5f0;--rail:#ebe8e2;--panel-a:#fff;--panel-b:#f5f3ef;--selected:#e1ddd6;--cream:#282621;--muted:#66635e;--track:#b7b2aa;--line:#d4d0ca;--on-accent:#191919}
+.player-ui{--bg:#191919;--rail:#222222;--panel-a:#292929;--panel-b:#292929;--selected:#383838;--gold:#ffffff;--cream:#ffffff;--muted:#b8b5b0;--track:#62615e;--line:#454545;--on-accent:#191919;background:var(--bg);color:var(--cream);border-color:var(--line);font-family:Jakarta,system-ui,sans-serif}
+.player-ui[data-display=light]{--bg:#f7f5f0;--rail:#ebe8e2;--panel-a:#ffffff;--panel-b:#ffffff;--selected:#e1ddd6;--cream:#282621;--muted:#66635e;--track:#b7b2aa;--line:#d4d0ca;--on-accent:#ffffff}
 .player-brand{display:flex;align-items:center;width:174px;height:39px;margin:0 0 25px 0}
 .brand-wave,.brand-word{display:block;flex:none;height:35px;background:var(--gold);-webkit-mask-image:url('carquran-wordmark.png');mask-image:url('carquran-wordmark.png');-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:174px 35px;mask-size:174px 35px}
 .brand-wave{width:36px;-webkit-mask-position:0 0;mask-position:0 0}
@@ -147,9 +147,9 @@ button.reciter-card:hover{background:var(--selected)}
 .nav-link{display:flex;align-items:center;gap:12px;padding:0 13px;font-size:18px;font-weight:500}
 .nav-link img{width:23px;height:23px;filter:brightness(0) invert(.72)}
 .nav-link.is-current{color:var(--gold)}
-.nav-link.is-current img{filter:none;opacity:.8}
+.nav-link.is-current img{filter:brightness(0) invert(1);opacity:1}
 .player-ui[data-display=light] .nav-link img{filter:brightness(0) opacity(.55)}
-.player-ui[data-display=light] .nav-link.is-current img{filter:none}
+.player-ui[data-display=light] .nav-link.is-current img{filter:brightness(0)}
 .rail-caption{display:none}
 .track-ar,.surah-ar,.reciter-ar,.reciter-image-slot,.appearance-preview strong{font-family:PlexArabic,sans-serif}
 .track-ar{font-size:48px;line-height:1.45}
@@ -259,6 +259,15 @@ body{background:#191817;color:#f5f1ea}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-copy{animation:none}.header-cta,.primary-cta,.secondary-cta,.landing-nav a,.screen-open{transition:none}}
 .landing-logo img,.player-brand img{display:block;width:100%;height:auto;object-fit:contain}
 .player-ui[data-display=light] .player-brand img{filter:brightness(0)}
+.player-panel{background:var(--panel-a)}
+.surah-number{width:52px;height:52px;overflow:hidden;background:var(--selected)}
+.surah-number img{display:block;width:100%;height:100%;object-fit:cover}
+.surah-row{min-height:68px}
+.accent-picker{display:flex;flex-wrap:wrap;align-content:start;gap:13px}
+.accent-picker button{display:grid;place-items:center;width:42px;min-width:42px;height:42px;min-height:42px;padding:0;border:0;border-radius:50%;background:transparent}
+.accent-picker button.is-selected{background:transparent;box-shadow:0 0 0 2px var(--gold)}
+.accent-picker button span{width:30px;height:30px;border:1px solid #8885}
+.accent-picker button small{display:none}
 @media(max-width:1200px){.hero .car-screen{display:none}}
 .hero .car-screen{z-index:2}
 .hero-copy{z-index:3;max-width:340px}

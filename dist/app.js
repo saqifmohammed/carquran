@@ -14,13 +14,17 @@ let currentIndex = 17;
 let currentPage = 'now';
 let repeatAll = false;
 const accents = [
-  ['sand-gold', 'Sand Gold', '#C49A62'], ['terracotta', 'Terracotta', '#C77C60'],
-  ['desert-beige', 'Desert Beige', '#D8C4A5'], ['burgundy', 'Burgundy', '#B66B7A'],
-  ['copper', 'Copper', '#C58A6B'], ['amber', 'Amber', '#E0B15C'],
-  ['glacier-blue', 'Glacier Blue', '#82AAC9'], ['sage', 'Sage', '#91A88B'],
-  ['monochrome', 'Monochrome', '#E4E4E4']
+  ['monochrome', 'White', '#FFFFFF', '#303030'],
+  ['sand-gold', 'Sand Gold', '#C49A62', '#795024'],
+  ['terracotta', 'Terracotta', '#C77C60', '#873F28'],
+  ['desert-beige', 'Desert Beige', '#D8C4A5', '#675137'],
+  ['burgundy', 'Burgundy', '#B66B7A', '#793247'],
+  ['copper', 'Copper', '#C58A6B', '#804225'],
+  ['amber', 'Amber', '#E0B15C', '#765100'],
+  ['glacier-blue', 'Glacier Blue', '#82AAC9', '#315B79'],
+  ['sage', 'Sage', '#91A88B', '#3B5A3B']
 ];
-let accent = 'sand-gold';
+let accent = 'monochrome';
 let displayMode = 'dark';
 function fitPlayer() {
   const mobile = matchMedia('(max-width: 680px)').matches;
@@ -173,10 +177,15 @@ function toggleRepeat() {
 }
 
 function applyAppearance(nextMode, nextAccent) {
-  displayMode = ['dark', 'light', 'system'].includes(nextMode) ? nextMode : 'dark';
-  accent = accents.some(([key]) => key === nextAccent) ? nextAccent : 'sand-gold';
-  playerUi.dataset.display = displayMode === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : displayMode;
-  playerUi.style.setProperty('--gold', accents.find(([key]) => key === accent)[2]);
+  displayMode = ['dark', 'light'].includes(nextMode) ? nextMode : 'dark';
+  accent = accents.some(([key]) => key === nextAccent) ? nextAccent : 'monochrome';
+  playerUi.dataset.display = displayMode;
+  const selectedAccent = accents.find(([key]) => key === accent);
+  const isLight = playerUi.dataset.display === 'light';
+  playerUi.style.setProperty('--gold', selectedAccent[isLight ? 3 : 2]);
+  playerUi.style.setProperty('--on-accent', isLight ? '#FFFFFF' : '#191919');
+  document.querySelectorAll('[data-accent-choice]').forEach((choice) =>
+    choice.style.setProperty('--swatch', accents.find(([key]) => key === choice.dataset.accentChoice)[isLight ? 3 : 2]));
   for (const choice of document.querySelectorAll('[data-accent-choice]')) {
     const selected = choice.dataset.accentChoice === accent;
     choice.classList.toggle('is-selected', selected);
@@ -188,37 +197,35 @@ function applyAppearance(nextMode, nextAccent) {
     choice.setAttribute('aria-pressed', String(selected));
   }
   try {
-    localStorage.setItem('carQuranAccent', accent);
+    localStorage.setItem('carQuranAccentV2', accent);
     localStorage.setItem('carQuranDisplay', displayMode);
   } catch { /* Preview still works without storage. */ }
 }
 
 function initAppearance() {
   const picker = $('accentPicker');
-  for (const [key, label, color] of accents) {
+  for (const [key, label, darkColor] of accents) {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.accentChoice = key;
     button.setAttribute('aria-label', label);
     button.title = label;
-    button.style.setProperty('--swatch', color);
-    button.innerHTML = '<span aria-hidden="true"></span><small></small>';
-    button.querySelector('small').textContent = label;
+    button.style.setProperty('--swatch', darkColor);
+    button.innerHTML = '<span aria-hidden="true"></span>';
     button.addEventListener('click', () => applyAppearance(displayMode, key));
     picker.appendChild(button);
   }
   document.querySelectorAll('[data-display-choice]').forEach((button) => button.addEventListener('click', () => applyAppearance(button.dataset.displayChoice, accent)));
-  $('resetAppearance').addEventListener('click', () => applyAppearance('dark', 'sand-gold'));
+  $('resetAppearance').addEventListener('click', () => applyAppearance('dark', 'monochrome'));
   let savedMode = 'dark';
-  let savedAccent = 'sand-gold';
+  let savedAccent = 'monochrome';
   try {
     savedMode = localStorage.getItem('carQuranDisplay') || savedMode;
-    savedAccent = localStorage.getItem('carQuranAccent') || savedAccent;
+    const currentAccent = localStorage.getItem('carQuranAccentV2');
+    const previousAccent = localStorage.getItem('carQuranAccent');
+    savedAccent = currentAccent || (previousAccent && previousAccent !== 'sand-gold' ? previousAccent : savedAccent);
   } catch { /* Use defaults. */ }
   applyAppearance(savedMode, savedAccent);
-  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
-    if (displayMode === 'system') applyAppearance(displayMode, accent);
-  });
 }
 
 function renderReciters() {
@@ -287,7 +294,12 @@ function renderSurahs(query = '') {
     button.setAttribute('aria-label', `Play surah ${surah.number}, ${surah.name}`);
     const number = document.createElement('span');
     number.className = 'surah-number';
-    number.textContent = String(surah.number);
+    const artwork = document.createElement('img');
+    artwork.src = `surah-art/${String(surah.number).padStart(3, '0')}.png`;
+    artwork.alt = '';
+    artwork.loading = 'lazy';
+    artwork.decoding = 'async';
+    number.appendChild(artwork);
     const name = document.createElement('span');
     name.className = 'surah-name';
     name.textContent = surah.name;
