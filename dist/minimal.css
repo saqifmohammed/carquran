@@ -22,6 +22,8 @@ body{font-family:Jakarta,system-ui,sans-serif}
 .minimal-footer{position:absolute;z-index:4;left:50%;bottom:19px;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:25px;width:min(900px,calc(100% - 48px));min-height:45px;padding:9px 17px;border:1px solid #ffffff18;border-radius:11px;background:#181818b0;backdrop-filter:blur(12px);color:#c9c5bc;font-size:12px}
 .footer-legal{display:flex;align-items:center;gap:19px}
 .footer-legal span{opacity:.7;cursor:default}
+.footer-legal a{color:inherit;opacity:.7;text-decoration:none;transition:opacity .15s ease}
+.footer-legal a:hover,.footer-legal a:focus-visible{opacity:1}
 .footer-credit{white-space:nowrap;color:#e3ded5}
 .footer-social{display:flex;align-items:center;gap:13px}
 .footer-social span{display:inline-flex;opacity:.45;cursor:default}
